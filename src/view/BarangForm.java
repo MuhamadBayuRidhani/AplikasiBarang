@@ -1,7 +1,6 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
+// Aplikasi Inventaris Barang - UTS PBO
+// Menampilkan, menambah, mengubah, menghapus, mengimpor, dan mengekspor data barang
+// Menggunakan konsep OOP + GUI Swing
 package view;
 
 
@@ -17,24 +16,31 @@ import javax.swing.JFileChooser;
 
 
 public class BarangForm extends javax.swing.JFrame {
-    
+    // ===============================
+// Deklarasi DAO (Data Access Object)
+// Bertugas melakukan operasi CRUD ke database
+// ===============================
 
     private final dao.BarangDAO dao = new dao.BarangDAO();
+    // ===============================
+// Constructor form
+// ===============================
 
-    /**
-     * Creates new form BarangForm
-     */
+    
     public BarangForm() {
-        initComponents();
-        tampilData();// langsung tampilkan data saat aplikasi dibuka
-        addSearchFeature();
+        initComponents();// Membuat semua komponen GUI
+        tampilData();// Menampilkan data tabel saat aplikasi dibuka
+        addSearchFeature();// Mengaktifkan fitur pencarian otomatis
     }
+    // ===============================
+// Method untuk menampilkan semua data barang dari database ke JTable
+// ===============================
     private void tampilData() {
     javax.swing.table.DefaultTableModel model =
         new javax.swing.table.DefaultTableModel(
             new Object[]{"ID", "Kode", "Nama", "Jumlah", "Keterangan"}, 0
         );
-
+// mengambil seluruh data menggunakan DAO
     for (Barang b : dao.getAll()) {
         model.addRow(new Object[]{
             b.getId(),
@@ -46,8 +52,12 @@ public class BarangForm extends javax.swing.JFrame {
     }
     
 
-    tblBarang.setModel(model);
+    tblBarang.setModel(model);// menampilkan model baru ke tabel
 }
+    // ===============================
+// Fitur pencarian otomatis berdasarkan teks yang diketik user
+// Menggunakan DocumentListener + TableRowSorter
+// ===============================
     private void addSearchFeature() {
     txtSearch.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
         public void insertUpdate(javax.swing.event.DocumentEvent e) { filter(); }
@@ -55,7 +65,7 @@ public class BarangForm extends javax.swing.JFrame {
         public void changedUpdate(javax.swing.event.DocumentEvent e) { filter(); }
 
         public void filter() {
-            String keyword = txtSearch.getText().trim();
+            String keyword = txtSearch.getText().trim();// teks pencarian
             javax.swing.table.DefaultTableModel model =
                     (javax.swing.table.DefaultTableModel) tblBarang.getModel();
 
@@ -68,8 +78,8 @@ public class BarangForm extends javax.swing.JFrame {
                 // jika kosong → tampilkan semua (hilangkan filter)
                 sorter.setRowFilter(null);
             } else {
-                // regex case-insensitive, escape special regex chars for safety
-                String safe = java.util.regex.Pattern.quote(keyword);
+                
+                String safe = java.util.regex.Pattern.quote(keyword);// mencegah error regex
                 sorter.setRowFilter(javax.swing.RowFilter.regexFilter("(?i)" + safe));
             }
         }
@@ -114,6 +124,9 @@ public class BarangForm extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        jPanel1.setBackground(new java.awt.Color(44, 62, 80));
+
+        lblJudul.setBackground(new java.awt.Color(255, 255, 255));
         lblJudul.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         lblJudul.setText("Aplikasi Inventaris Barang");
 
@@ -134,25 +147,54 @@ public class BarangForm extends javax.swing.JFrame {
                 .addGap(26, 26, 26))
         );
 
+        jPanel2.setBackground(new java.awt.Color(236, 240, 241));
+
+        lblKode.setBackground(new java.awt.Color(44, 62, 80));
+        lblKode.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         lblKode.setText("Kode Barang :");
 
+        lblNama.setBackground(new java.awt.Color(44, 62, 80));
+        lblNama.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         lblNama.setText("Nama Barang :");
 
+        lblJumlah.setBackground(new java.awt.Color(44, 62, 80));
+        lblJumlah.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         lblJumlah.setText("Jumlah :");
 
+        txtKode.setBackground(new java.awt.Color(255, 255, 255));
+        txtKode.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(189, 195, 199)));
+
+        txtNama.setBackground(new java.awt.Color(255, 255, 255));
+        txtNama.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(189, 195, 199)));
+
+        txtJumlah.setBackground(new java.awt.Color(255, 255, 255));
+        txtJumlah.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(189, 195, 199)));
+
+        lblKeterangan.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         lblKeterangan.setText("Keterangan :");
 
+        txtKeterangan.setBackground(new java.awt.Color(189, 195, 199));
         txtKeterangan.setColumns(20);
+        txtKeterangan.setLineWrap(true);
         txtKeterangan.setRows(5);
+        txtKeterangan.setWrapStyleWord(true);
         jScrollPane1.setViewportView(txtKeterangan);
 
+        btnTambah.setBackground(new java.awt.Color(39, 174, 96));
+        btnTambah.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnTambah.setForeground(new java.awt.Color(255, 255, 255));
         btnTambah.setText("Tambah");
+        btnTambah.setBorderPainted(false);
+        btnTambah.setFocusPainted(false);
         btnTambah.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnTambahActionPerformed(evt);
             }
         });
 
+        btnUbah.setBackground(new java.awt.Color(243, 156, 18));
+        btnUbah.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnUbah.setForeground(new java.awt.Color(255, 255, 255));
         btnUbah.setText("Ubah");
         btnUbah.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -160,6 +202,9 @@ public class BarangForm extends javax.swing.JFrame {
             }
         });
 
+        btnHapus.setBackground(new java.awt.Color(231, 76, 60));
+        btnHapus.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnHapus.setForeground(new java.awt.Color(255, 255, 255));
         btnHapus.setText("Hapus");
         btnHapus.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -167,6 +212,9 @@ public class BarangForm extends javax.swing.JFrame {
             }
         });
 
+        btnSimpanFile.setBackground(new java.awt.Color(52, 152, 219));
+        btnSimpanFile.setFont(new java.awt.Font("Segoe UI", 1, 11)); // NOI18N
+        btnSimpanFile.setForeground(new java.awt.Color(255, 255, 255));
         btnSimpanFile.setText("Simpan Ke File");
         btnSimpanFile.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -174,6 +222,9 @@ public class BarangForm extends javax.swing.JFrame {
             }
         });
 
+        btnImport.setBackground(new java.awt.Color(52, 152, 219));
+        btnImport.setFont(new java.awt.Font("Segoe UI", 1, 11)); // NOI18N
+        btnImport.setForeground(new java.awt.Color(255, 255, 255));
         btnImport.setText("Import");
         btnImport.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -182,8 +233,12 @@ public class BarangForm extends javax.swing.JFrame {
         });
 
         jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel6.setForeground(new java.awt.Color(0, 0, 0));
         jLabel6.setText("Daftar Barang");
 
+        tblBarang.setBackground(new java.awt.Color(52, 152, 219));
+        tblBarang.setFont(new java.awt.Font("Segoe UI", 0, 11)); // NOI18N
+        tblBarang.setForeground(new java.awt.Color(255, 255, 255));
         tblBarang.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null},
@@ -195,6 +250,7 @@ public class BarangForm extends javax.swing.JFrame {
                 "ID", "Kode Barang", "Nama Barang", "Jumlah", "Keterangan"
             }
         ));
+        tblBarang.setRowHeight(30);
         tblBarang.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 tblBarangMouseClicked(evt);
@@ -202,6 +258,8 @@ public class BarangForm extends javax.swing.JFrame {
         });
         jScrollPane2.setViewportView(tblBarang);
 
+        btnKeluar.setBackground(new java.awt.Color(149, 165, 166));
+        btnKeluar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnKeluar.setText("Keluar");
         btnKeluar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -209,8 +267,12 @@ public class BarangForm extends javax.swing.JFrame {
             }
         });
 
+        txtCari.setForeground(new java.awt.Color(127, 140, 141));
         txtCari.setText("Cari :");
 
+        btnExportPDF.setBackground(new java.awt.Color(52, 152, 219));
+        btnExportPDF.setFont(new java.awt.Font("Segoe UI", 1, 11)); // NOI18N
+        btnExportPDF.setForeground(new java.awt.Color(255, 255, 255));
         btnExportPDF.setText("Export PDF");
         btnExportPDF.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -308,7 +370,7 @@ public class BarangForm extends javax.swing.JFrame {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtCari)
                     .addComponent(txtSearch, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 20, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 18, Short.MAX_VALUE)
                 .addComponent(jLabel6)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 211, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -337,17 +399,23 @@ public class BarangForm extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
+// ===============================
+// Event tombol TAMBAH
+// Menambah data baru ke database
+// ===============================
     private void btnTambahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTambahActionPerformed
         // TODO add your handling code here:
     String kode = txtKode.getText();
     String nama = txtNama.getText();
     int jumlah = Integer.parseInt(txtJumlah.getText());
     String ket = txtKeterangan.getText();
-    dao.insert(new Barang(kode, nama, jumlah, ket));
-    tampilData();
+    dao.insert(new Barang(kode, nama, jumlah, ket));// simpan ke DB
+    tampilData();// refresh tabel
     }//GEN-LAST:event_btnTambahActionPerformed
-
+// ===============================
+// Event tombol SIMPAN KE FILE
+// Validasi input + simpan data ke DB
+// ===============================
     private void btnSimpanFileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSimpanFileActionPerformed
         try {
         String kode = txtKode.getText().trim();
@@ -355,7 +423,7 @@ public class BarangForm extends javax.swing.JFrame {
         String jumlahText = txtJumlah.getText().trim();
         String ket = txtKeterangan.getText().trim();
 
-        // validasi sederhana
+        // validasi input wajib diisi
         if (kode.isEmpty() || nama.isEmpty() || jumlahText.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Lengkapi kode, nama, dan jumlah terlebih dahulu.");
             return;
@@ -374,7 +442,7 @@ public class BarangForm extends javax.swing.JFrame {
         }
 
         // insert ke database
-        dao.insert(new Barang(kode, nama, jumlah, ket));
+        dao.insert(new Barang(kode, nama, jumlah, ket));// simpan data
 
         // muat ulang tabel
         tampilData();
@@ -402,7 +470,10 @@ public class BarangForm extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(this, "Terjadi kesalahan saat menambah data!");
     }
     }//GEN-LAST:event_btnSimpanFileActionPerformed
-
+// ===============================
+// Event tombol IMPORT
+// Membaca file TXT dan memasukkan data ke database
+// ===============================
     private void btnImportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnImportActionPerformed
     try {
         JFileChooser fileChooser = new JFileChooser();
@@ -416,7 +487,7 @@ public class BarangForm extends javax.swing.JFrame {
         BufferedReader br = new BufferedReader(new FileReader(file));
 
         String line;
-        int count = 0;
+        int count = 0;// jumlah data yang berhasil diimport
 
         while ((line = br.readLine()) != null) {
             if (line.trim().isEmpty()) continue;
@@ -451,7 +522,7 @@ public class BarangForm extends javax.swing.JFrame {
 
         br.close();
 
-        tampilData();
+        tampilData();// refresh tabel
         JOptionPane.showMessageDialog(this, "Import sukses! Data masuk: " + count);
 
     } catch (Exception e) {
@@ -459,12 +530,17 @@ public class BarangForm extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(this, "Gagal mengimpor file!");
     }
     }//GEN-LAST:event_btnImportActionPerformed
-
+// ===============================
+// Event tombol KELUAR
+// ===============================
     private void btnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKeluarActionPerformed
         // TODO add your handling code here:
         System.exit(0);
     }//GEN-LAST:event_btnKeluarActionPerformed
-
+// ===============================
+// Event tombol HAPUS
+// Menghapus data berdasarkan ID yang dipilih user
+// ===============================
     private void btnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHapusActionPerformed
         // TODO add your handling code here:
         int row = tblBarang.getSelectedRow();
@@ -479,7 +555,10 @@ public class BarangForm extends javax.swing.JFrame {
     tampilData();
 
     }//GEN-LAST:event_btnHapusActionPerformed
-
+// ===============================
+// Event tombol UBAH
+// Mengubah data berdasarkan baris yang dipilih
+// ===============================
     private void btnUbahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUbahActionPerformed
         // TODO add your handling code here:
          int row = tblBarang.getSelectedRow();
@@ -502,7 +581,10 @@ public class BarangForm extends javax.swing.JFrame {
     tampilData();
 
     }//GEN-LAST:event_btnUbahActionPerformed
-
+// ===============================
+// Event saat user mengklik data dalam tabel
+// Data akan otomatis ditampilkan ke form input
+// ===============================
     private void tblBarangMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblBarangMouseClicked
         // TODO add your handling code here:
         int row = tblBarang.getSelectedRow();
