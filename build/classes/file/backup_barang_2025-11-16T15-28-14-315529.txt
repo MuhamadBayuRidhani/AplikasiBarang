@@ -1,0 +1,2 @@
+barang;6;123;FDSF;2;FDSFDS
+barang;7;21;neyw;22;
